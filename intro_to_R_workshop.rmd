@@ -258,8 +258,8 @@ You can the use R the same way you would in any other terminal with the `R` and 
 displayed at the begining of the introductory message upon running `R` in a terminal 
 and when opening RStudio.
 
-**N.N.B.** The `Rscript` command will work for very basic R scripts. For more resource-demanding 
-scripts, one must use the cluster scheduler (see:https://docs.alliancecan.ca/wiki/Running_jobs) or open an [interactive session](https://docs.alliancecan.ca/wiki/Running_jobs#Interactive_jobs)
+**N.N.B.:** The `Rscript` command will work for very basic R scripts. For more resource-demanding 
+scripts, one must use the cluster scheduler (see:https://docs.alliancecan.ca/wiki/Running_jobs) or open an [interactive session](https://docs.alliancecan.ca/wiki/Running_jobs#Interactive_jobs).
 
 
 ## 1.13. Errors and Warnings
