@@ -1,0 +1,1790 @@
+---
+title: "An Introduction to R Workshop"
+subtitle: "By the CITADELomique Team"
+author: "Pedro Bordignon"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    toc: true
+    toc_depth: 2
+---
+
+
+# 1. Programming, R and RStudio:
+
+## 1.1 What is programming?
+
+Programming is giving instructions to a computer (i.e.: a very powerful type of calculator).
+
+This is done with the use of a programming language.
+
+## 1.2. What is a programming language?
+
+A programming language, in some ways just like a human language, is a structured 
+system of notations that allows the communication of instructions to a computer.
+
+There are various types of programming languages (e.g.: high-level, low-level, object-oriented, scipting, propriatry, open-source, etc.).
+
+## 1.1. What is R?
+
+R is an open-source (supported by the R Foundation for Statistical Computing and a large community of open source developers), interpreted* (doesn't require compilation) and functional programming language. It is optimized for statistical analysis and data visualization.
+
+It was invented in 1991 by mathematicians Ross Ihaka et Robert Gentleman to teach statistics at the University of Auckland’s statistics department.[^1^] It was inspired from the S language.
+
+It is written in C, Frotran and R itself. Therefore advanced users may use C to directly manipulate R
+objects and make it more powerful. [^2]
+
+R is better used as a tool to understand data than as a language to build software applications (although it could in theory do both).
+
+R is powerful for conducting statistics and other specialized data analysis. It was invented by scientists for statistical computing and a community of specialized packages has been built around the language.
+
+[^1^]: Ross Ihaka and Robert Gentleman. R: A language for data analysis and graphics. Journal of Computational and Graphical Statistics,5(3):299–314,1996
+
+[^2]: R: What is R? (r-project.org) https://www.r-project.org/about.html
+
+
+## 1.2. Why use R?
+
+R is **open-source**. This means that it is **free**, and constantly being updated and improved.
+It is also very well **supported**.
+
+R also works on **most** existing operating systems.
+
+More and more scientists are using R every year. This means that its capacities are *constantly* growing and will continue to increase over time. This also means that there is a big online community of people that can help with any problems you have in R. R is mostly popular in the statistics and scientific fields.
+
+We could say it is almost the **standard** in statistical and scientific computing. For the reasons mentioned above
+but also for its multi-purpose abilities in data **processing**, **analysis** and **visualization.**
+
+<center>
+
+![Source: [Workshop 1: Introduction to R (qcbs.ca)](https://r.qcbs.ca/workshop01/pres-en/workshop01-pres-en.html#9)](images/why_use_r_diagram_qcbs_pres.png)
+
+</center>
+
+
+## 1.3. What is RStudio?
+
+RStudio is an **integrated development environment (IDE)** for R developed by Posit, PBC (formally RStudio Inc.), i.e.: a software application that helps programmers develop software code efficiently. It increases developer productivity by combining capabilities such as software editing, building, testing, and packaging in an easy-to-use application.[^2^] 
+
+By default it is used as a four-pane workspace but it is very customizable (colors, panes available, pane positions, etc.)
+
+Posit, PBC also develops and maintains a series of open source R packages such as [*Tidyverse*](https://www.tidyverse.org/), [*Shiny*](https://shiny.rstudio.com/), [*RMarkdown*](https://rmarkdown.rstudio.com/), etc.
+
+[^2^]: [What is an IDE? - Integrated Development Environment Explained - AWS (amazon.com)](https://aws.amazon.com/what-is/ide/)
+
+
+## 1.4. Why use RStudio?
+
+It makes using the R language easier since it provides access to:
+
+* code (syntax syntax-highlighting editor), 
+* console and terminal, 
+* figure and table visualizations, 
+* command history, 
+* folder structure, 
+* project management, 
+* packages information, 
+* objects being used and many more… (such as R markdown integration).
+* built-in spell checker.
+
+<center>
+
+![Source: [R tutorial: A beginner's guide to R programming | Computerworld](https://www.computerworld.com/article/2497143/business-intelligence-beginner-s-guide-to-r-introduction.html?page=2)](images/rstudio_panel.webp)
+
+</center>
+
+
+## 1.5. Alternatives to RStudio
+
+Terminal-Based text editors:
+
+* nano
+* vim
+* vi
+
+Advanced text editors
+
+* Atom
+* Sublime Text
+* **Visual Studio Code**
+
+Integrated development environments (IDE)
+
+* **Jupyter**
+* Visual Studio for R
+* Tinn-R
+
+
+## 1.6. Installing R
+
+Available on linux, mac and Windows.
+
+* Download and install latest version from: [R: The R Project for Statistical Computing (r-project.org)](https://www.r-project.org/)
+
+* For **Windows only**: Add R folder to Path variable:
+  + Type "environment variables" in search bar.
+  + Press "Environment Variables…"
+  + Select the "Path" variable from the "System variables" list and press "Edit…".
+  + Press "New" and add the path to your R installation folder (e.g.: `C:\Program Files\R\R-4.2.2\bin\`).
+  + Press on all the "OK" buttons until you've closed all the windows.
+  
+For **Compute Canada** (same as Calcul Québec and also now renamed to the Digital Research Alliance of Canada): you don't need to install R as it's already made available (and multiple versions of it too!)
+on the clusters. More on this in [section 1.10.](#section1.10.)
+
+
+## 1.7. Installing RStudio
+
+RStudio is available on linux, mac and Windows.
+
+Download and install latest version from: [RStudio Desktop - Posit](https://posit.co/download/rstudio-desktop/)
+
+
+## 1.8. Using R {#section1.8.}
+
+The terminal, the console and Rscript.
+
+**R** to open the R console.
+
+* For linux and mac type `R` in your terminal and press enter.
+* For Windows type `R.exe` in the terminal and press enter. (We recommend installing [Windows Terminal - Microsoft Store Apps](https://apps.microsoft.com/store/detail/windows-terminal/9N0DX20HK701))
+
+**Rscript** to run an R script.
+
+* Same as above, for linux and mac type `Rscript` in your terminal followed by the script file name (e.g.: `Rscript hello.r`) and press enter.
+* For Windows type `Rscript.exe` in the terminal followed by the script file name and press enter.
+
+Tips and tricks: 
+
+* Using the Tab key for autocompletion.
+* Indenting in code.
+* Using the up and down arrows on your keyboard to go through previously executed code. (Use the down key on the line you’re currently writing to erase it).
+* ctrl+A to go back to start of line, ctrl+E to go to the end of line and the side arrows to move cursor through the line.
+* `quit()` and `n` to exit R console.
+
+
+## 1.9. Using RStudio
+
+* Panes (Console, etc.): View > Panes > Pane Layout…
+* Viewing data
+* Documentation
+* Environment/History/Connections
+* Files/Plots/Packages/Help/Viewer
+  + Files tab show file explorer.
+  + Plots all visualizations in Plots tab.
+  + Help tab to show information about functions, but only the ones that are currently installed in R.
+* Change theme colors: Tools > Global Options… > Appearance
+* Show the functions instructions and descriptions.
+* Commenting/uncommenting with ctrl+shift+c
+* Broom symbol for clearing workspace
+* ctrl + L for emptying console.
+* ctrl + F for finding/replacing string in script.
+* ctrl + S to save document.
+* ctrl + shift + C to toggle comment in code.
+* ctrl + enter key to execute.
+* esc key to erase current line
+* right-click on file name tab and select "set working directory".
+
+
+## 1.10. Compute Canada {#section1.10.}
+
+Special section for Compute Canada (CC) (Digital Research Alliance of Canada).
+
+In order to access the Compute Canada clusters you will first need to create a CCDB 
+(Compute Canada Data Base) account. CCDB accounts must first be opened by a PI (Principal Investigator). Permissions of access and use can then be granted to other types of accounts.
+Follow this [link](https://alliancecan.ca/en/services/advanced-research-computing/account-management/apply-account) for further information and instructions.
+
+Once you have a working account registered to at least one PI you can log in to a CC cluster using the following command (here using the Narval cluster as an example but you can replace that
+cluster name with any of the clusters in the CCDB, see [Getting started - CC Doc (alliancecan.ca)](https://docs.alliancecan.ca/wiki/Getting_started#What_resources_are_available?):
+
+```
+ssh yourccusername@narval.computecanada.ca
+```
+
+Then to list all the version of the R software (this works for any other software on CC):
+```
+module spider r
+```
+
+As of April 2023 the ouput will look like this:
+```
+---------------------------------------------------------------------------------------------------------------------------------------
+  r:
+---------------------------------------------------------------------------------------------------------------------------------------
+    Description:
+      R is a free software environment for statistical computing and graphics.
+
+     Versions:
+        r/4.0.0
+        r/4.0.2
+        r/4.0.5
+        r/4.1.0
+        r/4.1.2
+        r/4.2.1
+        r/4.2.2
+     Other possible modules matches:
+        abricate  admixture  advisor  almosthere  alpscore  amber  ambertools  annovar  anserini  antlr  apptainer  aragorn  arb  ...
+
+---------------------------------------------------------------------------------------------------------------------------------------
+  To find other possible module matches execute:
+
+      $ module -r spider '.*r.*'
+
+---------------------------------------------------------------------------------------------------------------------------------------
+  For detailed information about a specific "r" package (including how to load the modules) use the module's full name.
+  Note that names that have a trailing (E) are extensions provided by other modules.
+  For example:
+
+     $ module spider r/4.2.2
+---------------------------------------------------------------------------------------------------------------------------------------
+```
+
+To load the latest version of R simply use:
+```
+module load r
+```
+
+For a specific version add the version number as output by the `module spider` command, 
+here for R version 4.1.0:
+```
+module load r/4.1.0
+```
+
+You can the use R the same way you would in any other terminal with the `R` and `Rscript` commands.
+
+**N.B.:** You can check your R version with the `R --version` command. It is also 
+displayed at the begining of the introductory message upon running `R` in a terminal 
+and when opening RStudio.
+
+
+## 1.11. Errors and Warnings
+
+When using R, the Console will sometimes output Warning or Error messages. This
+is to let you know that something is probably wrong with code you executed.
+
+**Warning** messages:
+
+* Cautions users about an action, but still executes the function.
+* There might be an issue with the input and/or the output.
+
+**Error** messages:
+
+* Informs the user that there is a problem that prevents the command from running.
+* One needs to solve the issue in order to carry on.
+
+Example of a warning message (code from [Chapter 3 Recognizing and using R and RStudio | Workshop 1: Introduction to R (qcbs.ca)](https://r.qcbs.ca/workshop01/book-en/recognizing-and-using-r-and-rstudio.html#warning-messages)):
+
+```{r}
+x <- c("2", -3, "end", 0, 4, 0.2)
+as.numeric(x)
+```
+
+Example of an error message:
+
+```{r, error=TRUE}
+x * 10
+```
+
+**N.B.:** The best way to solve an error or warning is to **GOOGLE IT!**
+
+That is in fact, the first rule of programming:
+
+> **Programming Rule n.1: Google it!**
+
+You can copy/paste the warning or error message into Google and will most likely find
+find multiple forums and discussions about it online from people who experienced it before you. 
+Chances are very high that you're not the first person to have experience that specific error. 
+
+Here are two resources you will most probably end up consulting whenever using Google
+to figure out how to solve warnings and errors:
+
+* [**Stack Overflow**](https://stackoverflow.com/), an amazing resource for programmers.
+* [**R-bloggers**](https://www.r-bloggers.com/), a very complete community blog aggregation
+website about the R language.
+
+Additionally, the newly introduced *chatGPT** could also help with this: https://chat.openai.com/. But be weary and skeptical
+about its answers. It is not as precise as Google.
+
+> **Programming Rule n.1.1: GPT it!?**
+
+
+# 2. R Basics
+
+
+## 2.1 R as a Calculator
+
+Just like a calculator, R can perform multiple kinds of calculations.
+
+Here are some example of basic arithmetic:
+
+```{r}
+# Addition:
+1 + 1
+
+# Subtraction:
+10 - 1
+
+# Multiplication:
+2 * 2
+
+# Division:
+8/2
+
+# Exponents:
+2^3
+```
+
+Note here that `*` and `/` are respectively used for multiplication and division
+instead of the regular mathematical signs × and ÷. This is the case for the majority
+of programming languages.
+
+Also, **N.B.** that R always follows the [order of operations](https://en.wikipedia.org/wiki/Order_of_operations) (PEMDAS):
+
+<center>
+
+![Source: [PEMDAS: The Easy Way to Remember Math's Order of Operations | HowStuffWorks](https://science.howstuffworks.com/math-concepts/PEMDAS.htm)](images/order_operations.webp)
+
+</center>
+
+```{r}
+2 + 16 * 24 - 56 / (2 + 1) - 457
+```
+
+
+## 2.2. Functions
+
+In programming, just as in maths, a function is a self-contained collection of instructions
+that takes in some input and returns an output.
+
+Functions can either be built-in the programming language or customly written by the programmer.
+
+Some examples of built-in R functions are: `print()`, `sum()`, `mean()`, `length()`, `sort()`, `paste()`
+
+You can type in a question mark before a function name to get more information about it (e.g: `?sum()`), or you can also: **Google it!**
+
+### 2.2.1. Built-in Function Example
+
+Below is an example of the `print()` built-in function:
+
+```{r}
+print("Hello World!")
+```
+
+This is actually the first function people use when starting to learn a programming
+language. You can read more about the reason why at the following link: https://www.thesoftwareguild.com/blog/the-history-of-hello-world/
+
+Here's another example of a very useful R function, [`paste()`](https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/paste):
+
+```{r}
+paste("Hello", " ", "World", "!", sep = "")
+```
+
+It returns the same thing as the `print()` function, however it does so by [concatenating](https://en.wikipedia.org/wiki/Concatenation)
+the different words and/or characters together. The `sep=` argument dictates which
+character to separate the concatenated strings by. In this case `""`, means no space
+between the strings. We could have used `" "`, `,` or `/t` for example for a blank space,
+a comma or a tab separation between the strings, below is an example of the same command
+with a comma as the separator:
+
+```{r}
+paste("Hello", " ", "World", "!", sep = ",")
+```
+
+### 2.2.2. Custom Functions
+
+The following is the basic structure (syntax) of a function in R:
+
+```
+function_name <- function(arg1, arg2, argn*) {
+
+  body
+  
+  return(some_result)*
+}
+```
+
+In contains a `function_name` which is user-defined and should follow the [Functions naming conventions](https://style.tidyverse.org/functions.html) if possible.
+
+A [naming convention](https://en.wikipedia.org/wiki/Naming_convention_(programming)) is a set of rules
+on how to write and choose identifiers and other set of names invented and chosen by the user in both
+the code and the documentation of a programming language.
+
+**N.B.:** Although there are no official R style-guide, the [tidyverse style guide](https://style.tidyverse.org/) and the [Google R style guide](https://google.github.io/styleguide/Rguide.html), 
+are usually considered the standard for most users.
+
+Next, it uses R's built-in `function()` function to create a custom function. A custom amount of arguments can be set
+to be taken by the function as inputs.
+
+Calculation and/or any type of manipulation to the inputs are set in the body section and finally,
+a optional `return` statement can be setup to return a specific output.
+
+**N.B.:** Both the arguments and the return statement are optional.
+
+To call a function one can then simply write write down its name followed by parenthesis containing
+the input arguments, if any:
+```
+function_name(arg1, arg2, argn*)
+```
+
+Below are two examples of custom functions, one with both arguments and a return statement
+and the other one without:
+
+```{r}
+add_numbers <- function(num1, num2) {
+  sum <- num1 + num2
+  return(sum)
+}
+
+add_numbers(5, 10)
+```
+```{r}
+print_hello_world <- function() {
+  print("Hello World!")
+}
+
+print_hello_world()
+```
+
+As you have probably noticed from this last function call: *Everything that happens in R is the result of a function call.*[^3^]
+**N.B.:** Functions are a great way to abide to programmings second major rule after *Google it*:
+
+
+> **Programming Rule n.2: Never Repeat Yourself.**
+
+
+## 2.3. For and While Loops
+
+**For** loops and **while** loops are other ways to avoid repetition in code.
+
+They work by allowing iteration, i.e.: the computation of some function accross multiple elements.
+
+Here's their basic syntax and an example for each:
+
+For loop syntax and Example (from: https://www.datamentor.io/r-programming/for-loop/):
+
+```
+for (val in sequence)
+{
+statement
+}
+```
+
+Example is with print statements at every iteration to help understand better.
+
+```{r}
+# Example: Sum the first 10 integers using a for loop
+total <- 0
+for (i in 1:10) {
+  print(paste0("i: ", i))
+  total <- total + i
+  print(paste0("total: ", total))
+}
+print(total)
+```
+
+While loop syntax and example (from: https://www.datamentor.io/r-programming/while-loop/):
+
+```
+while (test_expression)
+{
+statement
+}
+```
+
+```{r}
+# Example: Count down from 10 to 1 using a while loop
+i <- 10
+while (i > 0) {
+  print(i)
+  i <- i - 1
+}
+```
+
+
+## 2.4. If, Else and if-else Statements
+
+The use of if and else statements in programming work like conditionals. It helps 
+in executing code depending on certain conditions.
+
+Here's the syntax for an if statement (source: https://www.datamentor.io/r-programming/if-else-statement/):
+
+```
+if (test_expression) {
+statement
+}
+```
+
+If the test_expression is `TRUE`, the statement gets executed. But if it’s `FALSE`, nothing happens.
+
+Here, `test_expression` can be a logical or numeric vector.
+
+Example:
+
+```{r}
+x <- 5
+if(x > 0){
+print("Positive number")
+}
+```
+
+If-else syntax: 
+
+```
+if (test_expression) {
+statement1
+} else {
+statement2
+}
+```
+
+The `else` part is optional and is only evaluated if test_expression is `FALSE`.
+
+Example:
+
+```{r}
+x <- -5
+if(x > 0){
+print("Non-negative number")
+} else {
+print("Negative number")
+}
+```
+
+The if-else ladder:
+
+```
+if ( test_expression1) {
+statement1
+} else if ( test_expression2) {
+statement2
+} else if ( test_expression3) {
+statement3
+} else {
+statement4
+}
+```
+
+example:
+
+```{r}
+x <- 0
+if (x < 0) {
+print("Negative number")
+} else if (x > 0) {
+print("Positive number")
+} else
+print("Zero")
+```
+
+These are very simple examples I also suggest looking up the `ifelse()` function in R, 
+as well as the `break` and `next` statements.
+
+
+## 2.5. Comments
+
+The third rule of programming:
+
+> **Programming Rule n.3: Always comment your code.**
+
+Comments help others understand your code when reading it. They are also helpful to yourself in understanding your own code when you get back to it at a later time.
+
+The number sign (`#`) is used to comment out in R. Anything written after a # sign in an R script will be ignored by the interpreter. You can therefore also use it to keep some code in your script that won’t be run.
+
+Example in script:
+```{r}
+# This is a comment, below we're adding 1 to 1:
+sum(1,1)
+
+# The code below is commented out and therefore will not execute:
+# sum(1,1)
+
+# See below that for a specific line everything after '#' is commented out
+sum(1,1) # This adds 1 to 1.
+```
+
+
+## 2.4. Objects
+
+R is an [object-oriented](https://en.wikipedia.org/wiki/Object-oriented_programming) programming language 
+(Outside the scope of this introduction workshop.).
+
+An object is a data structure with attributes, and methods that can act on said attributes.
+
+*Everything in R is an object.* ^[Three Deep Truths About R | R-bloggers](https://www.r-bloggers.com/2018/06/three-deep-truths-about-r/)]
+
+Objects can be referenced by variables but know that: *Names have objects, objects don’t have names*. ^[Three Deep Truths About R | R-bloggers](https://www.r-bloggers.com/2018/06/three-deep-truths-about-r/)]
+
+Which brings us to the next section:
+
+
+## 2.5. Variables
+
+A variable is a named memory location to which any piece of information can be assigned.
+
+It is called a variable because that information can be changed.
+
+It can be assigned using the `<-` symbol or the `=` symbol. However, according to the [style guide](https://style.tidyverse.org/syntax.html#assignment-1), the `<-` is recommended to differentiate from the `=` symbol sometimes used in other operations.
+
+Below is an example of a variable being assigned and then reassigned:
+```{r}
+# This variable contains the mean value of 6 and 2:
+mean_x <- (2 + 6)/2
+
+# Typing the name of a variable will return its value:
+mean_x
+
+# We can then reassign the value to something else:
+mean_x <- (6 + 6)/2
+
+mean_x
+```
+Note that variables containing a certain value can then be used in any other R operation such as:
+
+```{r}
+x <- 2
+y <- 3
+
+# Use in a variable:
+mean_xy <- (x + y)/2
+
+mean_xy
+
+# Use in a function:
+add_numbers(x, y)
+```
+
+
+## 2.6. Best Practices
+
+This has already been talked about with the [tidyverse style guide](https://style.tidyverse.org/index.html), 
+but here's some very useful best practices to remember:
+
+**Naming:**
+
+* Try having short and explicit names for your variables. 
+* Generally, variable names should be nouns and function names should be verbs. Strive for concise and meaningful names.[^6]
+* Use an underscore (_), to separate words within a name and try to be consistent!
+  + **N.B.:** Some code still uses punctuation to separate words in variable names, but this can be confusing when saving to
+              file as it might get confused with fil extensions.
+* Avoid using names of existing functions and variables (e.g., c, table, T, etc.)
+
+```
+# Good
+day_one
+
+# Bad
+first_day_of_the_month
+djm1
+
+
+# Bad
+T <- FALSE
+c <- 10
+mean <- function(x) sum(x)
+```
+
+**Spacing:**
+
+* Add spaces around all operators (=, +, -, <-, etc.) to make the code more readable.
+* Always put a space after a comma, and never before (like in regular English).
+
+
+As well as a further, simpler link with set of conventions to follow: [R Code – Best practices | R-bloggers](https://www.r-bloggers.com/2018/09/r-code-best-practices/)
+
+<!-- Note that [R-bloggers](https://www.r-bloggers.com/) is a good reference to use and trust in the community. -->
+
+Here's also a useful link to a presentation by Jenny Bryan on file naming and folder structure in R that can
+be very useful to organize your project folders and their data and result files:
+[How to name files - Speaker Deck](https://speakerdeck.com/jennybc/how-to-name-files)
+
+[^6]: https://style.tidyverse.org/syntax.html
+
+## 2.7. Operators
+
+An operator is a symbol that allows you to perform an action or define some sort of logic. 
+Below are some of the operators available in R:
+
+
+<center>
+
+![Source: [R for Data Analysis - 5  Programming Basics (trevorfrench.github.io)](https://trevorfrench.github.io/R-for-Data-Analysis/p1c2-programming-basics.html#operators)](images/operators.png)
+
+</center>
+
+We've already seen examples of Arithmetic Operators used for mathematical operations.
+
+The comparison operators return **boolean values** (TRUE or FALSE). This is another
+way to give the computer instructions.
+
+Examples of **comparison operators**:
+```{r}
+3 == 3
+
+3 != 3
+
+3 > 3
+
+3 < 3
+
+3 >= 3
+
+3 <= 3
+```
+
+The same is true for **Logical Operators**. See some examples of below:
+
+```{r}
+# Standard "AND" operator
+(3 >= 0) && (-3 <= 0)
+
+# Standard "OR" operator
+(3 >= 0) || (-3 <= 0)
+
+# Standard "AND" operator with "NOT" operator
+(3 >= 0) && !(-3 <= 0)
+
+# Vectorized "AND" operator
+((-3:3) >= 0) & ((-3:3) <= 0)
+
+# Vectorized "OR" operator
+((-3:3) >= 0) | ((-3:3) <= 0)
+```
+
+The examples for this section where taken from: https://trevorfrench.github.io/R-for-Data-Analysis/p1c2-programming-basics.html#logical-operators
+
+
+## 2.8. Packages
+
+Packages allow you to access functions other people have created and shared in a standard format.
+Some places containing R packages are:
+
+* [The Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/)
+* [Bioconductor](https://www.bioconductor.org/) (Very relevant for biology and bioinformatics!)
+* From any other sources such as [GitHub](https://github.com/), some being available through the [r-universe](https://r-universe.dev/search/).
+
+To access a package’s functionality, you first have to add it to your **system’s library**. Afterward, you can check it out for use in your current session with the `library()` command.
+
+The R function used to install packages available on CRAN is `install.packages()`. Packages from other sources such as Bioconductor or GitHub might have different function calls for their installation. These are usually always given on the package's documentation page.
+
+Here's an example of a classical packages installation for a very popular data visualization package: ggplot2 (available on CRAN)
+
+```{r eval=FALSE}
+install.packages("ggplot2")
+```
+
+Installing a package is required only once (with updates from time to time) but it is not enough to use its functions. To use the package's functions you need to load the package once per R session with the `library()` function. Usually, at the start of an R script, one loads all the functions necessary to run that script at the top of the page with the `library("package_name_here")` function. Below, after loading in the ggplot2 package we can use it's `qplot()` function as an example:
+```{r}
+library("ggplot2")
+
+qplot(1:10, 1:10)
+```
+
+Example for BioConductor:
+
+
+
+## 2.9. Data Types
+
+In R and most programming languages, data is stored differently depending on what it represents when programming. 
+For example, a number is going to be stored as a different data type than a letter is.
+
+There are the five basic data types in R:
+
+* **Numeric** - This is the default treatment for numbers. This data type includes integers and doubles.
+    + **Double** - A double allows you to store numbers as decimals. This is the default treatment for numbers.
+    + **Integer** - An integer is a subset of the numeric data type. This type will only allow whole numbers.
+* **Character** - This type is used for storing non-numeric text data.
+* **Logical** - Sometimes referred to as "boolean", this data type will store either "TRUE" or "FALSE".
+* **Raw** - Used less often, this data type will store data as raw bytes.
+* **Complex** - This type is created by using the imaginary variable "i".
+
+You will however mostly be using the first 3: **numerical** (numbers both whole (integers) and with decimals (double),
+**character** (or anything in between quotes "") and **logical** (i.e.: boolean (`TRUE` or `T`, `FALSE` or `F`))
+
+One can use the `typeof()` function to determine a data type of a variable, for example:
+
+```{r}
+x <- 1.1
+
+print(x)
+
+typeof(x)
+```
+
+Some functions (e.g.: `as.numeric()`) can also convert in-between some data types:
+
+```{r}
+x <- as.character(x)
+
+print(x)
+
+typeof(x)
+```
+
+You can also check if an object is of a specific type by using functions such as
+`is.character()` and `is.numeric()`. This will return a boolean. Below we can test them
+on the x object we created above:
+```{r}
+is.character(x)
+
+is.numeric(x)
+```
+
+
+## 2.10. Data Import and Export
+
+<!-- First, its useful to know that R has multiple built-in datasets. You can view a list  -->
+<!-- of them using the `data()` function. -->
+
+<!-- ```{r} -->
+<!-- data() -->
+<!-- ``` -->
+
+To import from a CSV file:
+
+```{r}
+# input_file <- "C:/File Location/example.csv"
+
+input_file <- "data/fake_clinical_data_example.csv"
+
+df <- read.csv(input_file)
+
+df
+```
+
+## 2.11. Plotting
+
+Some examples of basic R plots:
+
+1. Scatter plot:
+```{r}
+plot(df$Age, df$BMI, main = "Age vs. BMI", xlab = "Age", ylab = "BMI")
+```
+
+This code creates a scatter plot of age versus BMI values. The x-axis represents age, and the y-axis represents the BMI. The `main` argument specifies the main title of the plot, and the `xlab` and `ylab` arguments specify the labels for the x and y-axes, respectively.
+
+2. Bar plot of sex:
+```{r}
+barplot(table(df$Sex), main = "Sex Distribution", xlab = "Sex", ylab = "Frequency")
+```
+3. Boxplot of age by response:
+
+```{r}
+boxplot(df$Age ~ df$Response, main = "Age by Response", xlab = "Response", ylab = "Age")
+```
+
+4. Histogram of patient's ages:
+
+```{r}
+hist(df$Age, main = "Age Distribution", xlab = "Age", ylab = "Frequency")
+```
+
+# 3. Data Structures
+
+In computer science, a data structure refers to the method which one uses to organize their data. Six basic data structures are commonly used in R:
+
+* **Vectors** - Vectors contain ordered data of a single type.
+* **Factors** - Factors are used to designate levels within categorical data.
+* **Matrices** - A matrix is a two-dimensional array where the data is all of the same type.
+* **Data Frames** - A data frame contains two-dimensional data where the data can have different types.
+* **Lists** - Lists are a collection of objects.
+* **Arrays** - Arrays are objects which have more than two dimensions (n-dimensional).
+
+<center>
+
+![Source: [QCBS Workshop1: Introduction to R](https://r.qcbs.ca/workshop01/pres-en/workshop01-pres-en.html)](images/Type_of_data_structure_in_R.png)
+
+</center>
+
+
+## 3.1. Vectors
+
+A vector is a unidimensional list of items (scalars) of any kind. In R, it is created with the `c()` function.
+
+It’s regular syntax is: `vector.name <- c(value1, value2, value3, ...)`
+
+All values in a vector must be of the same type. It will default to **text**.
+
+Here are some examples of vectors:
+```{r}
+# Create a numerical vector:
+num_vector <- c(1, 4, 3, 98, 32, -76, -4)
+num_vector
+
+# Create a character vector. Always use '' or "" to delimit text strings!
+char_vector <- c("blue", "red", "green")
+char_vector
+
+# Create a logical or boolean vector. Don't use '' or R will consider this as 
+# text strings.
+bool_vector <- c(TRUE, TRUE, FALSE)
+bool_vector
+
+# It is also possible to use abbreviations for logical vectors.
+bool_vector2 <- c(T, T, F)
+bool_vector2
+```
+
+### 3.1.1. Creating vectors of sequential values:
+
+The `a:b` takes two numeric scalars `a` and `b` as arguments, and returns a vector of numbers from the starting point `a` to the ending point `b`, in steps of `1` unit:
+```{r}
+1:8
+```
+
+```{r}
+7.5:1.5
+```
+
+`seq()` allows us to create a sequence, like `a:b`, but also allows us to specify either the size of the steps (the `by` argument), or the total length of the sequence (the `length.out` argument):
+
+```{r}
+seq(from = 1, to = 10, by = 2)
+```
+
+```{r}
+seq(from = 20, to = 2, by = -2)
+```
+
+rep() allows you to repeat a scalar (or vector) a specified number of times, or to a desired length:
+```{r}
+rep(x = 1:3, each = 2, times = 2)
+```
+
+```{r}
+rep(x = c(1, 2), each = 3)
+```
+
+### 3.1.2. Operations using vectors
+
+What you have learned previously about calculations is also valid for vectors: vectors can be used for calculations. The only difference is that when a vector has more than 1 element, the operation is applied on all elements of the vector. The following example clarifies this.
+
+```{r}
+# Create two numeric vectors.
+x <- c(1:5)
+y <- 6
+# Remember that the : symbol, when used with numbers, is
+# the sequence operator.  It tells R to create a series of
+# numbers increasing by 1.  c(1:5) or 1:5 is equivalent to
+# x <- c(1,2,3,4,5)
+
+# Let's sum both vectors.  6 is added to all elements of
+# the x vector.
+x + y
+```
+
+```{r}
+# Let's multiply x by y
+x * y
+```
+
+
+## 3.2. Factors
+
+Factors are used to designate levels within categorical data. In the following example, we’ll use the “factor” function on a vector of assorted color names to receive the “levels” which it contains.
+
+```{r}
+x <- c("Red", "Blue", "Red", "Yellow", "Yellow")
+
+colors <- factor(x)
+
+print(colors)
+```
+
+
+## 3.3. The Matrix (Not the movie with Keanu Reeves)
+
+Scalars contain one element, and vectors contain more than one scalar. Matrices are a bunch of vectors stacked together.
+
+While vectors have one dimension, matrices have two dimensions, determined by rows and columns.
+
+Like vectors and scalars matrices can contain only one type of data: numeric, character, or logical.
+
+A very important data structure that allows powerful and fast computations on large amounts of data.
+
+There are many wasy to create your own matrix. Let us start with a simple one:
+```{r}
+m <- matrix(
+        c(1,3,3,7,1,3,3,7,1,3,3,7)
+        , nrow = 3
+        , ncol = 4
+        , byrow = TRUE)
+
+print(m)
+```
+We can also combine multiple vectors using `cbind()` and `rbind()` (c is for column and
+r is for row.):
+```{r}
+nickname <- c("kat", "gab", "lo")
+animal <- c("dog", "mouse", "cat")
+
+r_binded <- rbind(nickname, animal) # rbind adds them as rows.
+
+print(r_binded)
+
+c_binded <- cbind(nickname, animal) # cbind as columns.
+
+print(c_binded)
+```
+
+Similarly as in the case of vectors, operations with matrices work just fine:
+```{r}
+print(mat_1 <- matrix(data = 1:9, nrow = 3, ncol = 3))
+
+print(mat_2 <- matrix(data = 9:1, nrow = 3, ncol = 3))
+
+# The product of the matrices is:
+mat_1 * mat_2
+```
+
+Two other useful functions in using matrices are `colnames()` and `rownames()`.
+They can, for example, be used to return the matrix's row names (get):
+
+```{r}
+rownames(r_binded)
+```
+
+Or assign them new ones (set):
+```{r}
+rownames(r_binded) <- c("Bob", "Mary")
+r_binded
+```
+
+
+## 3.4. The Dataframe
+
+The data frame is used regularly in data science.
+
+A data frame is a group of vectors of the same length (i.e. the same number of elements).
+
+Columns are always variables and rows are observations, cases, sites or replicates.
+
+Differently than a matrix, a data frame can contain different modes saved in different columns.
+
+Still using the examples from the QCBS:
+
+```{r}
+# We first start by creating vectors.
+site_id <- c("A1.01", "A1.02", "B1.01", "B1.02")  #identifies the sampling site
+soil_pH <- c(5.6, 7.3, 4.1, 6)  #soil pH
+num_sp <- c(17, 23, 15, 7)  #number of species
+fertilised <- c("yes", "yes", "no", "no")  #identifies the treatment applied
+
+# We then combine them to create a data frame with the
+# data.frame function.
+soil_fertilisation_data <- data.frame(site_id, soil_pH, num_sp,
+    fertilised)
+
+# Visualise it!
+soil_fertilisation_data
+```
+
+
+Here's another example using (with fake clinical data from chatGPT):
+
+```{r}
+# Create a data frame with clinical data
+clinical_df <- data.frame(
+  PatientID = c("P001", "P002", "P003", "P004", "P005", "P006", "P007", "P008", "P009", "P010"),
+  Age = c(45, 32, 56, 41, 38, 63, 52, 29, 47, 55),
+  Sex = c("M", "F", "M", "F", "M", "F", "M", "F", "F", "M"),
+  Diagnosis = c("Breast cancer", "Lung cancer", "Colon cancer", "Melanoma", "Prostate cancer", "Ovarian cancer", "Pancreatic cancer", "Thyroid cancer", "Liver cancer", "Esophageal cancer"),
+  Treatment = c("Chemotherapy", "Radiation therapy", "Surgery", "Immunotherapy", "Hormone therapy", "Targeted therapy", "Chemotherapy", "Radiation therapy", "Surgery", "Immunotherapy"),
+  Response = c("Complete response", "Partial response", "No response", "Partial response", "Complete response", "Partial response", "No response", "Partial response", "Complete response", "Partial response")
+)
+
+# View the data frame
+clinical_df
+```
+
+Notice the use of `_df` at the end of the dataframe name (`clinical_df`). Standing for 
+"dataframe", it is often used an another example of unofficial best practices.
+
+Below are some useful functions for dataframes:
+```{r}
+# print first 5 rows of df
+head(clinical_df)
+
+# print first 3 rows:
+head(clinical_df, 3)
+
+# print the last 5 rows
+tail(clinical_df)
+
+# print the column names
+colnames(clinical_df)
+
+# rename columns:
+
+
+# print the row names
+rownames(clinical_df)
+```
+
+
+Some other examples of indexation and manipulation of the dataframe object:
+
+1. Selecting rows and columns by index and by name:
+```{r}
+# Select the entire dataset
+df
+
+# Select the first 5 rows of the dataset
+df[1:5,]
+
+# Select the Diagnosis column by index
+df[,4]
+
+# Select the Diagnosis column by name
+df$Diagnosis
+
+# Select the Age and BMI columns by index
+df[,c(2, 7)]
+
+# Select the Age and BMI columns
+df[,c("Age", "BMI")]
+
+# Select the first 3 rows of the Sex and Diagnosis columns using indices
+df[1:3, c(3, 4)]
+
+# Select the first 3 rows of the Sex and Diagnosis columns using names
+df[1:3, c("Sex", "Diagnosis")]
+```
+
+2. Selecting rows using logical conditions:
+```{r}
+# Select patients with a BMI greater than 25
+df[df$BMI > 25,]
+
+# Select patients with a diagnosis of breast cancer or lung cancer
+df[df$Diagnosis %in% c("Breast cancer", "Lung cancer"),]
+
+# Select male patients only
+df[df$Sex == "M",]
+
+# Select female patients under the age of 40
+df[df$Sex == "F" & df$Age < 40,]
+```
+<!-- ```{r} -->
+<!-- # Load the flowCore package -->
+<!-- library(flowCore) -->
+
+<!-- # Load example flow cytometry data -->
+<!-- data(GvHD) -->
+
+<!-- # Extract the flow cytometry data -->
+<!-- flow_data <- exprs(GvHD) -->
+
+<!-- # Convert the flow cytometry data to a data frame -->
+<!-- flow_df <- as.data.frame(t(flow_data)) -->
+
+<!-- # Add sample names to the data frame -->
+<!-- sample_names <- colnames(flow_df) -->
+<!-- flow_df$Sample <- sample_names -->
+
+<!-- # View the first few rows of the data frame -->
+<!-- head(flow_df) -->
+<!-- ``` -->
+
+## 3.5. Lists
+
+Lists are a collection of objects. This means that each element can be a different data type (unlike vectors). In the following example we’ll create a list containing two character objects and one vector with the “list” function.
+
+```{r}
+first_name <- "John"
+last_name <- "Smith"
+favorite_numbers <- c(1, 3, 3, 7)
+
+person_l <- list(first_name, last_name, favorite_numbers)
+
+print(person_l)
+```
+
+To access an object in a list:
+```{r}
+person_l[[2]]
+```
+
+## 3.6. Arrays
+
+Arrays are objects that can have more than two dimensions. This is sometimes referred to as being “n-dimensional”. The dimensions of the following example are 1 x 4 x 3. You’ll see that the data consist of one row and four columns spread out over a third dimension.
+
+```{r}
+a <- array(
+        c(1,3,3,7,1,3,3,7,1,3,3,7)
+        , dim = c(1,4,3))
+
+print(a)
+```
+
+Indexing in an Array:
+
+```{r}
+a[1,3,1]
+```
+
+The output to the above code is 3. The value at row 1 with column 3 and in the first array is extracted.
+
+# 4. Case Study
+
+<!-- Let's go through an example. -->
+
+<!-- This example is taken from The Introduction to [R for Biologists course](https://melbournebioinformatics.github.io/r-intro-biologists/intro_r_biologists.html)  -->
+<!-- by the [Melbourne Bioinformatics](https://www.melbournebioinformatics.org.au/) group. -->
+
+<!-- We will first need to download the  -->
+
+Let's go through a very simple example:
+
+```{r}
+# Set seed for reproducibility
+set.seed(1234)
+
+# Import libraries used:
+library(ggplot2)
+
+# Set working directory to where the CSV file is located
+# setwd("/path/to/your/csv/file")
+
+# Import the clinical data from the CSV file
+clinical_data <- read.csv("data/fake_clinical_data_example.csv")
+
+# Print the structure of the clinical data
+str(clinical_data)
+
+# Print the summary statistics of the clinical data
+summary(clinical_data)
+
+# Create a boxplot of BMI by gender using ggplot2
+p <- ggplot(clinical_data, aes(x = Sex, y = BMI, fill = Sex)) +
+      geom_boxplot() +
+      labs(title = "Boxplot of BMI by Sex", x = "Sex", y = "BMI")
+
+p
+
+# Save the plot to a file
+ggsave("plots/boxplot_bmi_gender.png")
+
+# Compute a t-test for BMI between males and females
+male_bmi <- clinical_data$BMI[clinical_data$Sex == "M"]
+female_bmi <- clinical_data$BMI[clinical_data$Sex == "F"]
+t_test_result <- t.test(male_bmi, female_bmi)
+
+# Print the result of the t-test
+cat("\nBMI t-test between males and females:\n")
+print(t_test_result)
+
+# Save the t-test results to a file
+write(paste0("statistics=", t_test_result$statistic), file = "results/t_test_results.txt")
+```
+
+
+# 5. Closing Statements
+
+
+## 5.1. The 3 Rules of Programming (Reminder)
+
+>
+1. Google it!
+2. Never repeat yourself
+3. Always comment your code!
+
+
+## 5.2. The 3 Deep Truths About R (Reminder)
+
+>
+1. Everything in R is an object
+2. Everything that happens in R is the result of a function call
+3. Names have objects, objects don’t have namesNames have objects, objects don’t have names
+
+source: [Three Deep Truths About R | R-bloggers](https://www.r-bloggers.com/2018/06/three-deep-truths-about-r/)
+
+
+## 5.3. Further R concepts not covered in this turotial but that could be of interests
+
+* Loops (*For** and *While** Loops)
+* R Markdown
+* RStudio Server
+
+
+## 5.4. Cheatsheets
+
+[r cheat sheet - Google Search](https://www.google.com/search?q=r+cheat+sheet&sxsrf=APwXEdcPTfTwBjOwlolQp6VCnV6DkjUTWQ:1682614072807&source=lnms&tbm=isch&sa=X&ved=2ahUKEwjV2-nwwcr-AhVzkIkEHfcjAG8Q_AUoAXoECAEQAw&biw=1920&bih=929&dpr=1)
+
+[R for data science by datacamp](https://res.cloudinary.com/dyd911kmh/image/upload/v1654763044/Marketing/Blog/R_Cheat_Sheet.pdf)
+
+
+## 5.5 Packages
+
+* [*Tidyverse*](https://www.tidyverse.org/)
+  + dyplr
+  + ggplot2
+
+
+## 5.5. Resources
+
+[Stack Overflow](https://stackoverflow.com/) (use it through Google)
+
+Used for this workshop:
+
+[AT-01 - Introduction à R (qcbs.ca)](http://r.qcbs.ca/fr/workshops/r-workshop-01/)
+
+[R for Data Analysis (trevorfrench.github.io)](https://trevorfrench.github.io/R-for-Data-Analysis/)
+
+
+
+More learning resources and ideas:
+
+[Learn R | Codecademy](https://www.codecademy.com/learn/learn-r)
+
+[R Programming Course with Certificate (Johns Hopkins University) | Coursera](https://www.coursera.org/learn/r-programming)
+
+[Introduction to R for Biologists](https://melbournebioinformatics.github.io/r-intro-biologists/intro_r_biologists.html): Includes full example case with RNA-Seq data.
+
+
+
+
+
+<!-- _________________________ -->
+
+
+<!-- R performs addition, subtraction, multiplication, and division with `+`, `-`, `*`, and `/`: -->
+
+<!-- ``` -->
+<!-- # Results in "500" -->
+<!-- 573 - 74 + 1 -->
+
+<!-- # Results in "50" -->
+<!-- 25 * 2 -->
+
+<!-- # Results in "2" -->
+<!-- 10 / 5 -->
+<!-- ``` -->
+
+
+<!-- Mathematical operations in R follow the standard mathematical [order of operations](https://en.wikipedia.org/wiki/Order_of_operations). Let’s write your first line of R code and calculate some basic math! -->
+
+<!-- **Example**: -->
+
+<!-- 1. Calculate the result of this equation: `25 * 4 + 9 / 3` in the R code block in your notebook.Rmd R-markdown file. Before you press run, try to figure out what the answer would be based on the order of operations. Your answer should match the output! -->
+
+<!-- ```{r} -->
+<!-- 25 * 4 + 9 / 3 -->
+<!-- ``` -->
+
+<!-- ## 2. Comments: -->
+
+<!-- The second thing we’re going to do is show you how to tell R to ignore a part of your program. It’s very useful to know how to do this. Text written in a program but not run by the computer is called a **comment**. R interprets anything after a `#` as a comment. -->
+
+<!-- Why would anyone want the computer to ignore a part of their file? Multiple reasons! Comments can: -->
+
+<!-- * Provide context for why something is written the way it is: -->
+<!-- ``` -->
+<!-- # This code will be used to count the number of times anyone tweets the word persnickety -->
+<!-- persnickety_count <- 0 -->
+<!-- ``` -->
+
+<!-- * Help other people reading the code understand it faster: -->
+<!-- ``` -->
+<!-- # This code will calculate the likelihood that it will rain tomorrow -->
+<!-- complicated_rain_calculation_for_tomorrow() -->
+<!-- ``` -->
+
+<!-- * Ignore a line of code and see how a program will run without it: -->
+<!-- ``` -->
+<!-- # useful_value <- old_sloppy_code() -->
+<!-- useful_value <- new_clean_code() -->
+<!-- ``` -->
+
+<!-- Annotating or documenting your code can **help other people read your program later**! It could also **help your future-self understand the code** when you go back and read an old file trying to remember how it works. Documenting your code will help others reproduce it, and it will help you become a better programmer too.  -->
+<!-- Note: In R notebooks, you’re also allowed to add documentation using markdown text outside the code blocks. -->
+
+<!-- **Example**: -->
+
+<!-- 1. Add a comment inside the code block that explains that the line of code is computing the volume to a cube. -->
+<!-- ```{r} -->
+<!-- # The next line computes the volume of a cube: -->
+<!-- 3 * 3 * 3 -->
+
+<!-- # 2 * 2 -->
+<!-- ``` -->
+
+<!-- ## 3. Data Types -->
+
+<!-- Now that you know how to calculate basic math and add comments explaining your code, let’s dive into how R “thinks about” different types of data. In R and in programming, data types are the classifications we give different kinds of information pieces. In this lesson, we will explore the following R data types: -->
+
+<!-- 1. *Numeric*: Any number with or without a decimal point: `23`, `0.03` and the numeric null value `NA`. -->
+<!-- 2. *Character*: Any grouping of characters on your keyboard (letters, numbers, spaces, symbols, etc.) or text. Most strings are surrounded by single quotes: `' ... '` or double quotes `" ... "`, though we prefer single quotes. Sometimes you will hear this type referred to as “string.” -->
+<!-- 3. *Logical*: This data type only has two possible values— either `TRUE` or `FALSE` (without quotes). It’s helpful to think of logical types or booleans as on and off switches or as the answers to a “yes” or “no” question. -->
+<!-- 4. *Vectors*: A list of related data that is all the same type. -->
+<!-- 5. *NA*: This data type represents the absence of a value, and is represented by the keyword `NA` (without quotes) but it has its own significance in the context of the different types. That is there is a numeric NA, a character NA, and a logical NA. -->
+
+<!-- Let’s get comfortable with checking the data type of the following: -->
+
+<!-- ``` -->
+<!-- class(2) # numeric -->
+<!-- class('hello') # character -->
+<!-- class('23') #character -->
+<!-- class (FALSE) #logical -->
+<!-- class(NA) #logical -->
+<!-- ``` -->
+
+<!-- In the example above, notice that the third line is labeled a character type. Why? Because the characters 23 are in quotes, so it gets classified as a character. -->
+
+<!-- **Example**: -->
+
+<!-- 1. In order to print a value, you must put the value inside the following syntax: `print()`. Print your name as a character string. -->
+
+<!-- ``` -->
+<!-- # My name: -->
+<!-- print("Pedro") -->
+<!-- ``` -->
+
+<!-- 2. Print your age as a numeric type. -->
+<!-- ``` -->
+<!-- # My age in numerical type: -->
+<!-- print(28) -->
+<!-- ``` -->
+
+<!-- 3. On a new line of code, print your age as a character type. -->
+<!-- ``` -->
+<!-- # My age in character type: -->
+<!-- print("28") -->
+<!-- ``` -->
+
+<!-- ## 4. Variables: -->
+
+<!-- Now that you know how R classifies some of the basic information types, let’s figure out how to store them. In programming, variables allow us to store information and associate that information with a name. In R, we assign variables by using the assignment operator, an arrow sign (`<-`) made with a carat and a dash. -->
+
+<!-- ``` -->
+<!-- full_name <-"Natalia Rodríguez Nuñez" -->
+<!-- ``` -->
+
+<!-- In the example above, we store the string value “Natalia Rodríguez Nuñez” in a variable called `full_name`. Variables can’t have spaces or symbols in their names other than an underscore (`_`). They can’t begin with numbers but they can have numbers after the first letter (e.g., `cool_variable_5` is OK). -->
+
+<!-- It’s no coincidence we call these creatures “variables”. If we need to update a variable but perform the same logical process on it, we can change its value! For example, take the variable `message_string`: -->
+
+<!-- ``` -->
+<!-- # Greeting -->
+<!-- message_string <- "Hello there" -->
+<!-- print(message_string) -->
+
+<!-- # Farewell -->
+<!-- message_string <- "Hasta la vista" -->
+<!-- print(message_string) -->
+<!-- ``` -->
+
+<!-- Above, we create the variable `message_string`, assign a welcome message, and print the greeting. After we greet the user, we want to wish them goodbye. We then update `message_string` to a departure message and print that out. -->
+
+<!-- Note: You can also use `=` instead of `<-` to assign a value but R-tists(R programmers) prefer to do it with an arrow. -->
+
+<!-- **Example**: -->
+
+<!-- 1. Create a variable `name` with your first name as a string. -->
+<!-- ```{r} -->
+<!-- # Example of a variable containing a string: -->
+<!-- name <- "Pedro" -->
+<!-- ``` -->
+
+<!-- 2. Create a variable `age` with your age as a number. -->
+<!-- ```{r} -->
+<!-- # Example of a variable containing a number: -->
+<!-- age <- 28 -->
+<!-- ``` -->
+
+<!-- ## 5. Vectors: -->
+<!-- We mentioned Vectors when we introduced data types earlier. In R, vectors are a list-like structure that contain items of the same data type. -->
+
+<!-- Take a look here: -->
+
+<!-- ``` -->
+<!-- spring_months <- c("March", "April","May","June") -->
+<!-- ``` -->
+
+<!-- In the example above, we created a new variable with the value of a new vector. We created this vector by separating four character strings with a comma and wrapping them inside `c()`. -->
+
+<!-- A few things you should know how to do with vectors: -->
+
+<!-- * You can check the type of elements in a vector by using `typeof(vector_name)` -->
+<!-- * You can check the length of a vector by using `length(vector_name)` -->
+<!-- * You can access individual elements in the vector by using `[]` and placing the element position inside the brackets. For example, if we wanted to access the second element we would write: `vector_name[2]`. Note: In R, you start counting elements at position one, not zero. -->
+
+<!-- **Example**: -->
+
+<!-- 1. Create a numeric vector named phone that contains your phone number as three numbers: your area code, the next three digits, and then the last four. -->
+
+<!-- ```{r} -->
+<!-- # A numeric vector named phone that contains your phone number as three numbers: your area code, the next three digits, and then the last four. -->
+<!-- phone <- c(514, 514, 5145) -->
+<!-- ``` -->
+
+<!-- ## 6. Conditionals -->
+<!-- In R, we will often perform a task based on a condition. For example, if we are analyzing data for the summer, then we will only want to look at data that falls in June, July, and August. -->
+
+<!-- We can perform a task based on a condition using an if statement: -->
+
+<!-- ``` -->
+<!-- if (TRUE) { -->
+<!--   print('This message will print!') -->
+<!-- }  -->
+<!-- ``` -->
+
+<!-- Notice in the example above, we have an if statement. The if statement is composed of: -->
+
+<!-- * The if keyword followed by a set of parentheses `()` which is followed by a code block, or block statement, indicated by a set of curly braces `{}`. -->
+<!-- * Inside the parentheses `()`, a condition is provided that evaluates to `TRUE` or `FALSE`. -->
+<!-- * If the condition evaluates to true, the code inside the curly braces `{}` runs, or executes. -->
+<!-- * If the condition evaluates to false, the code inside the block won’t execute. -->
+
+<!-- Knowing how to use if statements will help you introduce logic in your data analysis. There is also a way to add an else statement. An else statement must be paired with an if statement, and together they are referred to as an if…else statement. -->
+
+<!-- ``` -->
+<!-- if (TRUE) { -->
+<!--    print("Go to sleep!") -->
+<!-- } else { -->
+<!--    print("Wake up!") -->
+<!-- } -->
+<!-- ``` -->
+
+<!-- In the example above, the else statement: -->
+
+<!-- * Uses the else keyword following the code block of an if statement. -->
+<!-- * Has a code block that is wrapped by a set of curly braces `{}`. -->
+<!-- * The code inside the else statement code block will execute when the if statement’s condition evaluates to false. These if…else statements allow us to automate solutions to yes-or-no questions, also known as binary decisions. -->
+
+<!-- **Example**: -->
+
+<!-- 1. Create a conditional statement in notebook.Rmd such that it will change the value of the variable `message` to `'I execute this when true!'` when the condition is `TRUE`, and the value of `message` to `'I execute this when false!'` when it is `FALSE`. -->
+
+<!-- ```{r} -->
+<!-- message <- "I change based on a condition." -->
+
+<!-- if (TRUE) { -->
+<!--    message <- "I execute this when true!" -->
+<!-- } else { -->
+<!--    message <- "I execute this when false!" -->
+<!-- } -->
+<!-- ``` -->
+
+<!-- 2. Print the value of `message` after the if…else statement by using `print(message)`. -->
+<!-- ```{r} -->
+<!-- print(message) -->
+<!-- ``` -->
+
+<!-- ## 7. Comparison Operators -->
+
+<!-- When writing conditional statements, sometimes we need to use different types of operators to compare values. These operators are called comparison operators. -->
+
+<!-- Here is a list of some handy comparison operators and their syntax: -->
+
+<!-- Less than: `<` -->
+<!-- Greater than: `>` -->
+<!-- Less than or equal to: `<=` -->
+<!-- Greater than or equal to: `>=` -->
+<!-- Is equal to: `==` -->
+<!-- Is NOT equal to: `!=` -->
+<!-- Comparison operators compare the value on the left with the value on the right. For instance: -->
+
+<!-- ``` -->
+<!-- 10 < 12 # Evaluates to TRUE -->
+<!-- ``` -->
+
+<!-- It can be helpful to think of comparison statements as questions. When the answer is “yes”, the statement evaluates to true, and when the answer is “no”, the statement evaluates to false. The code above would be asking: is 10 less than 12? Yes! So 10 < 12 evaluates to true. -->
+
+<!-- **Example**: -->
+
+<!-- 1. Use a comparison operator to check if 56 is greater than or equal to 129. What should this expression evaluate to? Check by running your code! -->
+
+<!-- ```{r} -->
+<!-- 56 >= 129 -->
+<!-- ``` -->
+
+<!-- 2. In a new line, use the right comparison operator to check if 56 is NOT equal to 129. What should this expression evaluate to? Check by running your code! -->
+
+<!-- ```{r} -->
+<!-- # In a new line, use the right comparison operator to check if 56 is NOT equal to 129. What should this expression evaluate to? Check by running your code! -->
+<!-- 56 != 129 -->
+<!-- ``` -->
+
+<!-- ## 8. Logical Operators -->
+
+<!-- Working with conditionals means that we will be using logical, true or false values. In R, there are operators that work with logical values known as logical operators. We can use logical operators to add more sophisticated logic to our conditionals. There are three logical operators: -->
+
+<!-- * the AND operator (`&`) -->
+<!-- * the OR operator (`|`) -->
+<!-- * the NOT operator, otherwise known as the bang operator (`!`) -->
+
+<!-- When we use the `&` operator, we are checking that two things are true: -->
+
+<!-- ``` -->
+<!-- if (stopLight == 'green' & pedestrians == 0) { -->
+<!--   print('Go!'); -->
+<!-- } else { -->
+<!--   print('Stop'); -->
+<!-- } -->
+<!-- ``` -->
+
+<!-- When using the `&` operator, both conditions must evaluate to true for the entire condition to evaluate to true and execute. Otherwise, if either condition is false, the `&` condition will evaluate to false and the else block will execute. -->
+
+<!-- If we only care about either condition being true, we can use the `|` operator: -->
+
+<!-- ``` -->
+<!-- if (day == 'Saturday' | day == 'Sunday') { -->
+<!--   print('Enjoy the weekend!') -->
+<!-- } else { -->
+<!--   print('Do some work.') -->
+<!-- } -->
+<!-- ``` -->
+
+<!-- When using the `|` operator, only one of the conditions must evaluate to true for the overall statement to evaluate to true. In the code example above, if either `day == 'Saturday'` or `day == 'Sunday'` evaluates to true the if’s condition will evaluate to true and its code block will execute. If the first condition in an `|` statement evaluates to true, the second condition won’t even be checked. -->
+
+<!-- The `!` NOT operator reverses, or negates, the value of a TRUE value: -->
+
+<!-- ``` -->
+<!-- excited <- TRUE -->
+<!-- print(!excited) # Prints FALSE -->
+<!-- ``` -->
+
+<!-- Essentially, the `!` operator will either take a true value and pass back false, or it will take a false value and pass back true. -->
+
+<!-- Logical operators are often used in conditional statements to add another layer of logic to our code. -->
+
+<!-- **Example**: -->
+
+<!-- 1. There are two variables in your code, `weather` and `high_chance_of_rain`. Write a conditional statement that: -->
+<!--   * Checks to see if `weather` is equal `cloudy` and there is a `high_chance_of_rain`. -->
+<!--   * If it is both, the code block should assign the value of the variable `message` to be `"Pack umbrella!"` -->
+<!--   * Otherwise, the code block should assign the value of the variable `message` to `"No need for umbrella!"` -->
+<!--   * Print the `message` variable after the conditional statement. Based on the condition, what should its value be? -->
+
+<!-- ```{r} -->
+<!-- message <- 'Should I pack an umbrella?' -->
+<!-- weather <- 'cloudy' -->
+<!-- high_chance_of_rain <- TRUE -->
+
+<!-- if (weather == "cloudy" & high_chance_of_rain){ -->
+<!--   message <- "Pack umbrella!" -->
+<!-- } else { -->
+<!--   message <- "No need for umbrella!" -->
+<!-- } -->
+<!-- print(message) -->
+<!-- ``` -->
+
+<!-- ## 9. Calling a Function -->
+
+<!-- Functions are actions we can perform. R provides a number of functions, and you’ve actually been using a few of them even though you maybe didn’t realize! -->
+
+<!-- We call, or use, these functions by stating the name of the function and following it with an opening and closing parentheses: ie. `functionName()`. In addition, between the parenthesis, we usually pass in an argument, or a value that the function uses to conduct an action, i.e. `functionName(value)`. -->
+
+<!-- Does that syntax look a little familiar? When we have used `print()` we’re calling the `print` function. When we made a vector, we actually used the combine `c()` function! Let’s see `print()` and some real functions in action! -->
+
+<!-- ``` -->
+<!-- sort(c(2,4,10,5,1)); # Outputs c(1,2,4,5,10) -->
+<!-- length(c(2,4,10,5,1)); # Outputs 5 -->
+<!-- sum(5,15,10) #Outputs 30 -->
+<!-- ``` -->
+
+<!-- Let’s look at each of the lines above: -->
+
+<!-- * On the first line, the `sort()` function is called with a parameter of the vector `c(2,4,10,5,1)`. The result is a sorted vector `c(1,2,4,5,10)` with the values in ascending order. -->
+<!-- * On the second line, we called a function we’ve seen before: `length()` and it returned the value 5 because there were five items in the vector. -->
+<!-- * On the third line, we called a function `sum()` which added up all of the arguments we passed to it. -->
+
+<!-- Understanding how to call a function and what arguments it needs is a fundamental part of leveraging R as a tool to conduct analysis. Let’s practice calling some useful functions! -->
+
+<!-- **Example**: -->
+
+<!-- 1. The `unique()` function takes a vector argument and returns a vector with only the unique elements in that vector (removing all duplicates). -->
+
+<!--   * Call this function and pass in the argument `data`. -->
+<!--   * Save that result inside a variable named `unique_vals` -->
+<!--   * Print `unique_vals` variable so you can see what is inside the vector with only unique values. -->
+
+<!-- ```{r} -->
+<!-- data <- c(120,22,22,31,15,120) -->
+
+<!-- unique_vals <- unique(data) -->
+<!-- print(unique_vals) -->
+<!-- ``` -->
+
+<!-- 2. Get the `sqrt()` square root of the number 49 by calling the function with the specified argument. Save the result inside a variable named `solution`. -->
+
+<!-- Print the `solution` variable so you can see confirm `sqrt()` computed the square root correctly. -->
+
+<!-- ```{r} -->
+<!-- solution <- sqrt(49) -->
+<!-- print(solution) -->
+<!-- ``` -->
+
+<!-- 3. The `floor()` function rounds a decimal down to the next integer, and the `ceiling()` function will round up to the next integer. Call both functions on the number 3.14, and save each result inside two new variables you create: `round_down` and `round_up` respectively. -->
+
+<!-- Print both variables so you can see what’s in them! -->
+
+<!-- ```{r} -->
+<!-- round_down <- floor(3.14) -->
+<!-- round_up <- ceiling(3.14) -->
+
+<!-- print(round_down) -->
+<!-- print(round_up) -->
+<!-- ``` -->
+
+<!-- ## 10. Importing Packages -->
+
+<!-- R’s popularity is also largely due to the many fantastic packages available in the language! A package is a bundle of code that makes coding certain tasks easier. There are all sorts of packages for all sorts of purposes, ranging from visualizing and cleaning data, to ordering pizza or posting a tweet. In fact, most R-grammers (R programmers) use packages when they code. This is why you might hear them differentiate packages from “Base R.” Base R refers the R language by itself and all that it can do without importing any packages. -->
+
+<!-- Base R is very powerful, but most of the time, you’ll want to import a package to make your life easier. You only need to run this command the first time you install a package, after that there is no need to run it: -->
+
+<!-- ``` -->
+<!-- install.packages('package-name') -->
+<!-- ``` -->
+
+<!-- To import a package you simply: -->
+
+<!-- ``` -->
+<!-- library(package-name) -->
+<!-- ``` -->
+
+<!-- You can look up documentation for different packages available in R at the [CRAN](https://cran.r-project.org/) (Comprehensive R Archive Network). -->
+
+<!-- In this lesson, we coded in Base R but let’s practice importing one of the most popular R packages: dplyr. Dplyr is a package used to clean, process, and organize data which you will use as you learn about R. -->
+
+<!-- **Example**: -->
+
+<!-- 1. Currently, the code inside notebook.Rmd throws an error because it uses the `dplyr` and `readr` packages without importing them. Import the `dplyr` and `readr` packages by using the `library()` function and then press run so that you can observe the packages do their magic! -->
+
+<!-- ```{r} -->
+<!-- # load libraries -->
+<!-- library(readr) -->
+<!-- library(dplyr) -->
+<!-- ``` -->
+<!-- ```{r} -->
+<!-- # load data frame -->
+<!-- artists <- read_csv('artists.csv') -->
+<!-- ``` -->
+<!-- ```{r} -->
+<!-- # inspect data frame -->
+<!-- artists -->
+<!-- head(artists) -->
+<!-- summary(artists) -->
+<!-- ``` -->
+<!-- ```{r} -->
+<!-- artists %>% -->
+<!--   select(-country,-year_founded,-albums) %>% -->
+<!--   filter(spotify_monthly_listeners > 20000000, genre != 'Hip Hop') %>% -->
+<!--   arrange(desc(youtube_subscribers)) -->
+<!-- ``` -->
+
+<!-- ## Review -->
+
+<!-- Congrats on finishing your first R lesson! -->
+
+<!-- Here’s a summary of some of the concepts you’ve learned: -->
+
+<!-- * R is a powerful statistical programming language with a large community of data enthusiasts. -->
+<!-- * You can calculate arithmetic with R and it will follow the normal order of operations -->
+<!-- * Data types allow us to classify different pieces of information. -->
+<!-- * You can store that information inside of variables -->
+<!-- * You can use conditional statements and operators to introduce logic to your code -->
+<!-- * You can call a function in R by using the () and passing in the correct arguments -->
+<!-- * R programmers have published lots of useful packages that specialize in different tasks, which are all available for you to use in your programs after you install them. -->
+
+<!-- We hope you’re as excited as we are about the possibilities of analyzing data now that you know some of the basics of programming with R. -->

@@ -1,0 +1,11 @@
+PatientID,Age,Sex,Diagnosis,Treatment,Response,BMI
+P001,57,M,Leukemia,Chemotherapy,Partial response,24.5
+P002,42,F,Breast cancer,Surgery,Complete response,28.3
+P003,29,M,Hodgkin lymphoma,Radiation therapy,Partial response,22.1
+P004,36,F,Lung cancer,Immunotherapy,No response,26.9
+P005,49,M,Prostate cancer,Hormone therapy,Partial response,29.2
+P006,54,M,Ovarian cancer,Surgery,Complete response,23.4
+P007,61,F,Pancreatic cancer,Chemotherapy,No response,25.6
+P008,47,M,Colon cancer,Surgery,Partial response,27.1
+P009,35,M,Melanoma,Immunotherapy,Complete response,24.9
+P010,52,F,Breast cancer,Radiation therapy,No response,28.6
