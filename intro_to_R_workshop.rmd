@@ -1,12 +1,13 @@
 ---
 title: "An Introduction to R Workshop"
-subtitle: "By the CITADELomique Team"
+subtitle: "By the CITADELomique Platform Team"
 author: "Pedro Bordignon"
 date: "`r Sys.Date()`"
 output: 
   html_document:
     toc: true
-    toc_depth: 2
+    toc_float: TRUE
+    toc_depth: 3
 ---
 
 
@@ -611,7 +612,7 @@ sum(1,1) # This adds 1 to 1.
 ```
 
 
-## 2.4. Objects
+## 2.6. Objects
 
 R is an [object-oriented](https://en.wikipedia.org/wiki/Object-oriented_programming) programming language 
 (Outside the scope of this introduction workshop.).
@@ -625,7 +626,7 @@ Objects can be referenced by variables but know that: *Names have objects, objec
 Which brings us to the next section:
 
 
-## 2.5. Variables
+## 2.7. Variables
 
 A variable is a named memory location to which any piece of information can be assigned.
 
@@ -662,7 +663,7 @@ add_numbers(x, y)
 ```
 
 
-## 2.6. Best Practices
+## 2.8. Best Practices
 
 This has already been talked about with the [tidyverse style guide](https://style.tidyverse.org/index.html), 
 but here's some very useful best practices to remember:
@@ -707,7 +708,7 @@ be very useful to organize your project folders and their data and result files:
 
 [^6]: https://style.tidyverse.org/syntax.html
 
-## 2.7. Operators
+## 2.9. Operators
 
 An operator is a symbol that allows you to perform an action or define some sort of logic. 
 Below are some of the operators available in R:
@@ -761,7 +762,7 @@ The same is true for **Logical Operators**. See some examples of below:
 The examples for this section where taken from: https://trevorfrench.github.io/R-for-Data-Analysis/p1c2-programming-basics.html#logical-operators
 
 
-## 2.8. Packages
+## 2.10. Packages
 
 Packages allow you to access functions other people have created and shared in a standard format.
 Some places containing R packages are:
@@ -791,7 +792,7 @@ Example for BioConductor:
 
 
 
-## 2.9. Data Types
+## 2.11. Data Types
 
 In R and most programming languages, data is stored differently depending on what it represents when programming. 
 For example, a number is going to be stored as a different data type than a letter is.
@@ -839,7 +840,7 @@ is.numeric(x)
 ```
 
 
-## 2.10. Data Import and Export
+## 2.12. Data Import and Export
 
 <!-- First, its useful to know that R has multiple built-in datasets. You can view a list  -->
 <!-- of them using the `data()` function. -->
@@ -860,7 +861,7 @@ df <- read.csv(input_file)
 df
 ```
 
-## 2.11. Plotting
+## 2.13. Plotting
 
 Some examples of basic R plots:
 
@@ -1000,7 +1001,7 @@ print(colors)
 ```
 
 
-## 3.3. The Matrix (Not the movie with Keanu Reeves)
+## 3.3. The Matrix
 
 Scalars contain one element, and vectors contain more than one scalar. Matrices are a bunch of vectors stacked together.
 
@@ -1010,7 +1011,7 @@ Like vectors and scalars matrices can contain only one type of data: numeric, ch
 
 A very important data structure that allows powerful and fast computations on large amounts of data.
 
-There are many wasy to create your own matrix. Let us start with a simple one:
+There are many ways to create your own matrix. Let us start with a simple one:
 ```{r}
 m <- matrix(
         c(1,3,3,7,1,3,3,7,1,3,3,7)
@@ -1316,36 +1317,42 @@ source: [Three Deep Truths About R | R-bloggers](https://www.r-bloggers.com/2018
 
 ## 5.4. Cheatsheets
 
-[r cheat sheet - Google Search](https://www.google.com/search?q=r+cheat+sheet&sxsrf=APwXEdcPTfTwBjOwlolQp6VCnV6DkjUTWQ:1682614072807&source=lnms&tbm=isch&sa=X&ved=2ahUKEwjV2-nwwcr-AhVzkIkEHfcjAG8Q_AUoAXoECAEQAw&biw=1920&bih=929&dpr=1)
+* [r cheat sheet - Google Search](https://www.google.com/search?q=r+cheat+sheet&sxsrf=APwXEdcPTfTwBjOwlolQp6VCnV6DkjUTWQ:1682614072807&source=lnms&tbm=isch&sa=X&ved=2ahUKEwjV2-nwwcr-AhVzkIkEHfcjAG8Q_AUoAXoECAEQAw&biw=1920&bih=929&dpr=1)
 
-[R for Data Science - Getting started with R Cheat Sheet by datacamp](https://res.cloudinary.com/dyd911kmh/image/upload/v1654763044/Marketing/Blog/R_Cheat_Sheet.pdf)
+* [Base R Cheat Sheet](https://iqss.github.io/dss-workshops/R/Rintro/base-r-cheat-sheet.pdf)
 
-[R Markdown Cheat Sheet](https://www.rstudio.com/wp-content/uploads/2015/02/rmarkdown-cheatsheet.pdf)
+* [R for Data Science - Getting started with R Cheat Sheet by datacamp](https://res.cloudinary.com/dyd911kmh/image/upload/v1654763044/Marketing/Blog/R_Cheat_Sheet.pdf)
+
+* [R Markdown Cheat Sheet](https://www.rstudio.com/wp-content/uploads/2015/02/rmarkdown-cheatsheet.pdf)
 
 
-## 5.5 Packages
+## 5.5. Packages
 
 * [*Tidyverse*](https://www.tidyverse.org/)
   + dyplr
   + ggplot2
 
 
-## 5.5. Resources
+## 5.6. Resources
 
-[Stack Overflow](https://stackoverflow.com/) (use it through Google)
+For R in general:
+
+* [Stack Overflow](https://stackoverflow.com/) (use it through Google)
+
+* [R-bloggers](https://www.r-bloggers.com)
 
 Used for this workshop:
 
-[AT-01 - Introduction à R (qcbs.ca)](http://r.qcbs.ca/fr/workshops/r-workshop-01/)
+* [AT-01 - Introduction à R (qcbs.ca)](http://r.qcbs.ca/fr/workshops/r-workshop-01/)
 
-[R for Data Analysis (trevorfrench.github.io)](https://trevorfrench.github.io/R-for-Data-Analysis/)
+* [R for Data Analysis (trevorfrench.github.io)](https://trevorfrench.github.io/R-for-Data-Analysis/)
 
 
 
 More learning resources and ideas:
 
-[Learn R | Codecademy](https://www.codecademy.com/learn/learn-r)
+* [Learn R | Codecademy](https://www.codecademy.com/learn/learn-r)
 
-[R Programming Course with Certificate (Johns Hopkins University) | Coursera](https://www.coursera.org/learn/r-programming)
+* [R Programming Course with Certificate (Johns Hopkins University) | Coursera](https://www.coursera.org/learn/r-programming)
 
-[Introduction to R for Biologists](https://melbournebioinformatics.github.io/r-intro-biologists/intro_r_biologists.html): Includes full example case with RNA-Seq data.
+* [Introduction to R for Biologists](https://melbournebioinformatics.github.io/r-intro-biologists/intro_r_biologists.html): Includes full example case with RNA-Seq data.
